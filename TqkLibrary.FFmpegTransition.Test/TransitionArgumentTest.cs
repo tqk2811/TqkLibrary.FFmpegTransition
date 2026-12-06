@@ -67,5 +67,14 @@ namespace TqkLibrary.FFmpegTransition.Test
             Assert.ThrowsException<ArgumentOutOfRangeException>(
                 () => BuildCommandline(new CrossFadeTransition(), TimeSpan.FromSeconds(seconds), fps));
         }
+
+        [TestMethod]
+        public void UndefinedModeThrowsArgumentOutOfRange()
+        {
+            Assert.ThrowsException<ArgumentOutOfRangeException>(
+                () => BuildCommandline(new CollapseTransition((CollapseExpandMode)100), TimeSpan.FromSeconds(1), 24));
+            Assert.ThrowsException<ArgumentOutOfRangeException>(
+                () => BuildCommandline(new ExpandTransition((CollapseExpandMode)100), TimeSpan.FromSeconds(1), 24));
+        }
     }
 }

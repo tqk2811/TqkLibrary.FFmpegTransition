@@ -42,7 +42,7 @@ namespace TqkLibrary.FFmpegTransition.Transitions
                             CollapseExpandMode.Vertical => $"if(gte(Y,(H/2)*T/{TRANSITION_DURATION})*lte(Y,H-(H/2)*T/{TRANSITION_DURATION}),B,A)",
                             CollapseExpandMode.Horizontal => $"if(gte(X,(W/2)*T/{TRANSITION_DURATION})*lte(X,W-(W/2)*T/{TRANSITION_DURATION}),B,A)",
                             CollapseExpandMode.Both => $"if((gte(X,(W/2)*T/{TRANSITION_DURATION})*gte(Y,(H/2)*T/{TRANSITION_DURATION}))*(lte(X,W-(W/2)*T/{TRANSITION_DURATION})*lte(Y,H-(H/2)*T/{TRANSITION_DURATION})),B,A)",
-                            _ => throw new NotFiniteNumberException(this.collapseExpandMode.ToString()),
+                            _ => throw new ArgumentOutOfRangeException(nameof(collapseExpandMode), this.collapseExpandMode, null),
                         };
 
                         imageMap = second_imageMap
@@ -54,7 +54,7 @@ namespace TqkLibrary.FFmpegTransition.Transitions
                     break;
 
                 default:
-                    throw new NotFiniteNumberException(this.collapseExpandMode.ToString());
+                    throw new ArgumentOutOfRangeException(nameof(collapseExpandMode), this.collapseExpandMode, null);
             }
 
             return imageMap;
