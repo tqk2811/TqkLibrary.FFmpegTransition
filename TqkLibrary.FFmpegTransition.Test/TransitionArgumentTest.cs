@@ -49,5 +49,23 @@ namespace TqkLibrary.FFmpegTransition.Test
                 CultureInfo.CurrentCulture = oldCulture;
             }
         }
+
+        static IEnumerable<object[]> InvalidArguments()
+        {
+            yield return new object[] { 0.0, 24.0 };
+            yield return new object[] { -1.0, 24.0 };
+            yield return new object[] { 1.0, 0.0 };
+            yield return new object[] { 1.0, -24.0 };
+            yield return new object[] { 1.0, double.NaN };
+            yield return new object[] { 1.0, double.PositiveInfinity };
+        }
+
+        [TestMethod]
+        [DynamicData(nameof(InvalidArguments), DynamicDataSourceType.Method)]
+        public void InvalidDurationOrFpsThrows(double seconds, double fps)
+        {
+            Assert.ThrowsException<ArgumentOutOfRangeException>(
+                () => BuildCommandline(new CrossFadeTransition(), TimeSpan.FromSeconds(seconds), fps));
+        }
     }
 }

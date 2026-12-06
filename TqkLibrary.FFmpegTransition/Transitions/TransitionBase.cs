@@ -30,6 +30,10 @@ namespace TqkLibrary.FFmpegTransition.Transitions
         {
             if (first_imageMap is null) throw new ArgumentNullException(nameof(first_imageMap));
             if (second_imageMap is null) throw new ArgumentNullException(nameof(second_imageMap));
+            if (totalDuration <= TimeSpan.Zero)
+                throw new ArgumentOutOfRangeException(nameof(totalDuration), totalDuration, "Transition duration must be positive.");
+            if (!(fps > 0) || double.IsInfinity(fps))
+                throw new ArgumentOutOfRangeException(nameof(fps), fps, "Fps must be a positive finite number.");
             if (this.PixelFormat is PixFmt inputFormat)
             {
                 first_imageMap = first_imageMap.FormatFilter(inputFormat).MapOut;
