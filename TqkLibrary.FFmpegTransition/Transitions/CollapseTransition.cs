@@ -2,6 +2,7 @@
 using FFmpegArgs.Filters;
 using FFmpegArgs.Filters.VideoFilters;
 using System;
+using System.Globalization;
 using TqkLibrary.FFmpegTransition.Enums;
 using TqkLibrary.FFmpegTransition.Interfaces;
 
@@ -19,7 +20,8 @@ namespace TqkLibrary.FFmpegTransition.Transitions
 
         protected override ImageMap Make(ImageMap first_imageMap, ImageMap second_imageMap, TimeSpan totalDuration, double fps)
         {
-            double TRANSITION_DURATION = totalDuration.TotalSeconds;
+            // Invariant: a culture decimal comma would split the ffmpeg expression arguments.
+            string TRANSITION_DURATION = totalDuration.TotalSeconds.ToString(CultureInfo.InvariantCulture);
             ImageMap imageMap = null;
             switch (this.collapseExpandMode)
             {

@@ -3,6 +3,7 @@ using FFmpegArgs.Cores.Maps;
 using FFmpegArgs.Filters;
 using FFmpegArgs.Filters.VideoFilters;
 using System;
+using System.Globalization;
 using TqkLibrary.FFmpegTransition.Interfaces;
 
 namespace TqkLibrary.FFmpegTransition.Transitions
@@ -21,7 +22,7 @@ namespace TqkLibrary.FFmpegTransition.Transitions
                 //   outA = Aa*p + Ab*(1-p);  outC = (Ca*Aa*p + Cb*Ab*(1-p)) / outA
                 // geq reads one input only, so the layers are put side by side (second left, first right), mixed in rgba (alpha
                 // weighting of yuv chroma would need the 128 offset and the subsampled alpha) and the left half is kept.
-                string progress = $"min(T/{totalDuration.TotalSeconds},1)";
+                string progress = $"min(T/{totalDuration.TotalSeconds.ToString(CultureInfo.InvariantCulture)},1)";
                 string secondWeight = $"alpha(X,Y)*{progress}";
                 string firstWeight = $"alpha(X+W/2,Y)*(1-{progress})";
                 string alphaSum = $"({secondWeight}+{firstWeight})";
